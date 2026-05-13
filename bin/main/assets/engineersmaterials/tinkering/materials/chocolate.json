@@ -1,0 +1,51 @@
+{
+  "color": "FFD87458",
+  "generator": {
+    "supported_stats": [
+      "tconstruct:head",
+      "tconstruct:handle",
+      "tconstruct:binding",
+      "tconstruct:repair_kit"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": [
+          {
+            "color": "FF000000",
+            "grey": 0
+          },
+          {
+            "color": "FF60202B",
+            "grey": 63
+          },
+          {
+            "color": "FF632B35",
+            "grey": 102
+          },
+          {
+            "color": "FF813A3B",
+            "grey": 140
+          },
+          {
+            "color": "FF8C403C",
+            "grey": 178
+          },
+          {
+            "color": "FFC5674A",
+            "grey": 216
+          },
+          {
+            "color": "FF5577D6",
+            "grey": 230
+          },
+          {
+            "color": "FFE68A65",
+            "grey": 255
+          }
+        ]
+      }
+    }
+  }
+}

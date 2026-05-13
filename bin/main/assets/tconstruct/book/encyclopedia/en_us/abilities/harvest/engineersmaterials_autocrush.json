@@ -1,0 +1,14 @@
+{
+	"modifier_id": "engineersmaterials:autocrush",
+	"text": [
+		{
+			"text": "Tool automatically crushes all drops, but reduces mining and use speed by 25%."
+		}
+	],
+	"more_text_space": true,
+	"effects": [
+		"Maximum of 1 level",
+		"Requires 1 ability slot",
+		"Only applicable to pickaxes"
+	]
+}

@@ -1,0 +1,14 @@
+{
+  "modifier_id": "engineersmaterials:wrench",
+  "text": [
+    {
+      "text": "用于调试机械元件的多功能工具。"
+    }
+  ],
+  "effects": [
+    "让工具像扳手一样工作",
+    "单个等级",
+    "需要1个能力槽",
+    "适用于所有手持工具"
+  ]
+}

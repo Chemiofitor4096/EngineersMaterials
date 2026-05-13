@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "create:polished_rose_quartz"
+  },
+  "material": "engineersmaterials:rose_quartz",
+  "needed": 1,
+  "value": 1
+}

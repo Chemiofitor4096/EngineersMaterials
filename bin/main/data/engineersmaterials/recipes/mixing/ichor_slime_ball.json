@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create:dough"
+    },
+    {
+      "tag": "forge:dyes/orange"
+    },
+    {
+      "amount": 250,
+      "fluid": "tconstruct:blazing_blood",
+      "nbt": {}
+    }
+  ],
+  "results": [
+    {
+      "item": "tconstruct:ichor_slime_ball"
+    }
+  ]
+}

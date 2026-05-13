@@ -1,0 +1,27 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "tconstruct:cobalt_ore"
+    }
+  ],
+  "processingTime": 450,
+  "results": [
+    {
+      "count": 2,
+      "item": "tconstruct:cobalt_ingot"
+    },
+    {
+      "chance": 0.25,
+      "item": "tconstruct:cobalt_ingot"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:netherrack"
+    }
+  ]
+}

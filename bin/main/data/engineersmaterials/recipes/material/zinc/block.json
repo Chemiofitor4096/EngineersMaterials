@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "create:zinc_block"
+  },
+  "material": "engineersmaterials:zinc",
+  "needed": 1,
+  "value": 9
+}

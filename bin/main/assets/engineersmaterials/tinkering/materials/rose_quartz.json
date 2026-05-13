@@ -1,0 +1,54 @@
+{
+  "color": "FFF4868C",
+  "fallbacks": [
+    "crystal",
+    "stick"
+  ],
+  "generator": {
+    "supported_stats": [
+      "tconstruct:head",
+      "tconstruct:arrow_head",
+      "tconstruct:repair_kit"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": [
+          {
+            "color": "FF000000",
+            "grey": 0
+          },
+          {
+            "color": "FF6B1F3B",
+            "grey": 63
+          },
+          {
+            "color": "FF9D3964",
+            "grey": 102
+          },
+          {
+            "color": "FFCB4872",
+            "grey": 140
+          },
+          {
+            "color": "FFF45974",
+            "grey": 178
+          },
+          {
+            "color": "FFFF8E8A",
+            "grey": 216
+          },
+          {
+            "color": "FFBDD5FF",
+            "grey": 230
+          },
+          {
+            "color": "FFFFF2E0",
+            "grey": 255
+          }
+        ]
+      }
+    }
+  }
+}

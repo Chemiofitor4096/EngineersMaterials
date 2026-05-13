@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.chemiofitor.engineersmaterials.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"refmap": "engineersmaterials.refmap.json",
+	"mixins": [
+		"DivingBootsModification",
+		"WrenchSupport",
+		"TinkerCardboardArmorSupport",
+		"TinkerCardboardArmorOverlay"
+	],
+	"client": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

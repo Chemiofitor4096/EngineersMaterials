@@ -1,0 +1,13 @@
+{
+  "modifier_id": "engineersmaterials:wrench",
+  "text": [
+    {
+      "text": "工具可以调试机械元件，效果与扳手类似。"
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "最高1级",
+    "每级需要1个能力槽"
+  ]
+}

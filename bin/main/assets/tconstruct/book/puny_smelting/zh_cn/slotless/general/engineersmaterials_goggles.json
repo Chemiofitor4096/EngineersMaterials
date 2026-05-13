@@ -1,0 +1,14 @@
+{
+  "modifier_id": "engineersmaterials:goggles",
+  "text": [
+    {
+      "text": "在您的HUD中增加关于已放置组件的各项信息。"
+    }
+  ],
+  "effects": [
+    "可以查看各种元件的各项数据",
+    "单个等级",
+    "无需槽位",
+    "仅适用于头盔"
+  ]
+}

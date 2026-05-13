@@ -1,0 +1,30 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "create:experience_block"
+    }
+  ],
+  "level": {
+    "max": 5
+  },
+  "result": "tconstruct:experienced",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee"
+    },
+    {
+      "tag": "tconstruct:modifiable/harvest"
+    },
+    {
+      "tag": "tconstruct:modifiable/ranged/launcher"
+    },
+    {
+      "tag": "tconstruct:modifiable/armor/leggings"
+    }
+  ]
+}

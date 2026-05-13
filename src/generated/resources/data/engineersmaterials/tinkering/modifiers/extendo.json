@@ -1,0 +1,33 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:attribute",
+      "attribute": "forge:block_reach",
+      "each_level": 3.0,
+      "operation": "addition",
+      "slots": [
+        "chest"
+      ]
+    },
+    {
+      "type": "tconstruct:attribute",
+      "attribute": "forge:entity_reach",
+      "each_level": 3.0,
+      "operation": "addition",
+      "slots": [
+        "chest"
+      ]
+    },
+    {
+      "type": "tconstruct:attribute",
+      "attribute": "minecraft:generic.attack_speed",
+      "each_level": -0.5,
+      "operation": "multiply_base",
+      "slots": [
+        "chest"
+      ]
+    }
+  ],
+  "tooltip_display": "always"
+}

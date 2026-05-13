@@ -1,0 +1,13 @@
+{
+  "engineersmaterials:tenacious": ["create:item/andistie_alloy", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:rustless": ["create:item/zinc_ingot", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:weak": ["create:item/cardboard", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:nourishing": ["create:item/bar_of_chocolate", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:rose_blade": ["create:item/polished_rose_quartz", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:precise": ["create:item/brass_ingot", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:goggles": ["create:item/goggles", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:wrench": ["create:item/golden_sheet", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:extendo": ["create:item/brass_hand", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:diving_weights": ["create:item/copper_diving_boots", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:autocrush": ["create:item/crushed_raw_iron", "tconstruct:gui/modifiers/book"]
+}

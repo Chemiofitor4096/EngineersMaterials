@@ -1,0 +1,26 @@
+{
+  "default": [
+    {
+      "level": 1,
+      "name": "engineersmaterials:weak"
+    }
+  ],
+  "perStat": {
+    "tconstruct:armor": [
+      {
+        "level": 1,
+        "name": "engineersmaterials:weak"
+      }
+    ],
+    "tconstruct:melee_harvest": [
+      {
+        "level": 1,
+        "name": "engineersmaterials:weak"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:knockback"
+      }
+    ]
+  }
+}

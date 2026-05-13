@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "create:bar_of_chocolate"
+  },
+  "material": "engineersmaterials:chocolate",
+  "needed": 1,
+  "value": 1
+}

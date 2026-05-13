@@ -1,0 +1,13 @@
+{
+	"modifier_id": "engineersmaterials:autocrush",
+	"text": [
+		{
+			"text": "自动粉碎所有掉落物，和粉碎轮的处理效果相同，但会降低25%的挖掘和使用速度。"
+		}
+	],
+	"more_text_space": true,
+	"effects": [
+		"单个等级",
+		"每级需要1个能力槽"
+	]
+}

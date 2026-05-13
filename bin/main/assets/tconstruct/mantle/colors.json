@@ -1,0 +1,23 @@
+{
+	"modifier.engineersmaterials": {
+		"tenacious": "#BAC6BF",
+		"rustless": "#C1DDCD",
+		"weak": "#F4CBA1",
+		"nourishing": "#D87458",
+		"rose_blade": "#F4868C",
+		"precise": "#FCD070",
+		"goggles": "#ffeb94",
+		"wrench": "#FCD070",
+		"extendo": "#ffeb94",
+		"diving_weights": "#BAC6BF",
+		"autocrush": "#C1DDCD"
+	},
+	"material.engineersmaterials": {
+		"andesite_alloy": "#BAC6BF",
+		"zinc": "#C1DDCD",
+		"cardboard": "#F4CBA1",
+		"chocolate": "#D87458",
+		"rose_quartz": "#F4868C",
+		"brass": "#FCD070"
+	}
+}

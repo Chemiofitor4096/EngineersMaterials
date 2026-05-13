@@ -1,0 +1,14 @@
+{
+  "modifier_id": "engineersmaterials:wrench",
+  "text": [
+    {
+      "text": "Multi-purpose tool for working with your kinetic contraptions."
+    }
+  ],
+  "effects": [
+    "Allows you to configure components with your tools",
+    "Single Level",
+    "Requires 1 ability slot",
+    "Applicable to all held tools"
+  ]
+}

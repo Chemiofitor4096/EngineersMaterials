@@ -1,0 +1,14 @@
+{
+  "modifier_id": "engineersmaterials:extendo",
+  "text": [
+    {
+      "text": "Increases reach distance of items used in the Main-Hand."
+    }
+  ],
+  "effects": [
+    "Significantly increases reach distance",
+    "Maximum of 1 level",
+    "Requires 2 upgrade slots",
+    "Only applicable to chestplates"
+  ]
+}

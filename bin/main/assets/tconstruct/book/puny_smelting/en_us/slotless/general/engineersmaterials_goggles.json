@@ -1,0 +1,14 @@
+{
+  "modifier_id": "engineersmaterials:goggles",
+  "text": [
+    {
+      "text": "Augments your HUD with miscellaneous information about placed components."
+    }
+  ],
+  "effects": [
+    "You can see more details about placed machines.",
+    "Single Level",
+    "Slotless",
+    "Only applicable to helmets"
+  ]
+}

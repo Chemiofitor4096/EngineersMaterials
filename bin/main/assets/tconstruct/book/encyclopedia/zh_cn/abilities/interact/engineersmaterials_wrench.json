@@ -1,0 +1,14 @@
+{
+  "modifier_id": "engineersmaterials:wrench",
+  "text": [
+    {
+      "text": "用于调试机械元件的多功能工具的强化。"
+    }
+  ],
+  "more_text_space": true,
+  "effects": [
+    "最高1级",
+    "需要1个能力槽",
+    "适用于所有手持工具"
+  ]
+}

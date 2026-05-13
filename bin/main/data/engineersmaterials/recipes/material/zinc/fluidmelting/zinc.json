@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "engineersmaterials:zinc",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_zinc"
+  },
+  "temperature": 420
+}
