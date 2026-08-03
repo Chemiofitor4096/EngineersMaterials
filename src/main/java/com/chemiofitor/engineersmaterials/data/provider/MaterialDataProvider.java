@@ -14,13 +14,9 @@ public class MaterialDataProvider extends AbstractMaterialDataProvider {
 
     @Override
     protected void addMaterials() {
-        for (CTMaterials value : CTMaterials.values()) {
-            add(value);
+        for (CTMaterials.Info info : CTMaterials.all()) {
+            addMaterial(info.id(), info.tier(), ORDER_GENERAL, info.craftable());
         }
-    }
-
-    private void add(CTMaterials material) {
-        addMaterial(material.id, material.tier, ORDER_GENERAL, material.craftable);
     }
 
     @Override

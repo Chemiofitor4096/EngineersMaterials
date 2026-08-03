@@ -38,7 +38,7 @@ public class CTENUSLang extends CTLang {
 
         material(CTMaterials.ANDESITE_ALLOY, "Andesite Alloy", "Sturdy Rocks", "It is highly durable, increasing durability, attack damage and projectile damage by 5% per level.It is highly durable, increasing durability, attack damage and projectile damage by 5% per level.");
         material(CTMaterials.ZINC, "Zinc", "Low Damage Rate", "Only 80% probability consumes durability.");
-        material(CTMaterials.BRASS, "Brass", "Punk Manufacturing", "It has 5% increasing durability  and 25% multiplying tool repair per level.");
+        material(CTMaterials.BRASS, "Brass", "Punk Manufacturing", "It has 10% increasing durability and 25% multiplying tool repair per level.");
         material(CTMaterials.CHOCOLATE, "Chocolate", "Sweet & Edible", "Can be consumed as a Bar of Chocolate, consuming 15 point of durability per level.");
         material(CTMaterials.CARDBOARD, "Cardboard", "Harmless but Light!", "It takes No Damage with head part, but it has unmatched attack speed and knockback power.", "It is very fragile but writable.");
         material(CTMaterials.ROSE_QUARTZ, "Rose Quartz", "Unique Hard Crystal", "With 10% multiplying attack damage per level (projectile double), it stands out.");

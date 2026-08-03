@@ -3,9 +3,27 @@ package com.chemiofitor.engineersmaterials.data.provider;
 import com.chemiofitor.engineersmaterials.index.CTMaterials;
 import slimeknights.tconstruct.library.client.data.material.AbstractMaterialSpriteProvider;
 import slimeknights.tconstruct.library.client.data.spritetransformer.GreyToColorMapping;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
 public class MaterialSpriteProvider extends AbstractMaterialSpriteProvider {
+
+    private static final List<Consumer<MaterialSpriteProvider>> EXTERNAL = new ArrayList<>();
+
+    /** Register a callback to add sprite config for externally registered materials. */
+    public static void register(Consumer<MaterialSpriteProvider> callback) {
+        EXTERNAL.add(callback);
+    }
+
+    /** Public wrapper around {@link #buildMaterial} for external callbacks. */
+    public MaterialSpriteInfoBuilder buildSprite(MaterialId id) {
+        return buildMaterial(id);
+    }
+
     @Override
     public String getName() {
         return "Create Material Sprite";
@@ -48,5 +66,8 @@ public class MaterialSpriteProvider extends AbstractMaterialSpriteProvider {
                 .meleeHarvest()
                 .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF60202B).addARGB(102, 0xFF632B35).addARGB(140, 0xFF813A3B).addARGB(178, 0xFF8C403C).addARGB(216, 0xFFC5674A).addABGR(230, 0xFFD67755).addARGB(255, 0xFFE68A65).build());
 
+        for (Consumer<MaterialSpriteProvider> callback : EXTERNAL) {
+            callback.accept(this);
+        }
     }
 }

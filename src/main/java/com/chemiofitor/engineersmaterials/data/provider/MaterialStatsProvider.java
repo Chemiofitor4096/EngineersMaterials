@@ -4,11 +4,30 @@ import com.chemiofitor.engineersmaterials.index.CTMaterials;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.ArmorItem;
 import slimeknights.tconstruct.library.data.material.AbstractMaterialStatsDataProvider;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
+import slimeknights.tconstruct.library.materials.stats.IMaterialStats;
 import slimeknights.tconstruct.tools.stats.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 import static net.minecraft.world.item.Tiers.*;
 
 public class MaterialStatsProvider extends AbstractMaterialStatsDataProvider {
+
+    private static final List<Consumer<MaterialStatsProvider>> EXTERNAL = new ArrayList<>();
+
+    /** Register a callback to add stats for externally registered materials. */
+    public static void register(Consumer<MaterialStatsProvider> callback) {
+        EXTERNAL.add(callback);
+    }
+
+    /** Public wrapper around {@link #addMaterialStats} for external callbacks. */
+    public void addStats(MaterialId id, IMaterialStats... stats) {
+        addMaterialStats(id, stats);
+    }
+
     public MaterialStatsProvider(PackOutput packOutput) {
         super(packOutput, MaterialDataProvider.INSTANCE);
     }
@@ -78,6 +97,10 @@ public class MaterialStatsProvider extends AbstractMaterialStatsDataProvider {
                 StatlessMaterialStats.ARROW_HEAD,
                 StatlessMaterialStats.REPAIR_KIT
         );
+
+        for (Consumer<MaterialStatsProvider> callback : EXTERNAL) {
+            callback.accept(this);
+        }
     }
 
     @Override

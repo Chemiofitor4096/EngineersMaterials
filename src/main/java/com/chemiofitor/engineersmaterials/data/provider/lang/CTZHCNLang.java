@@ -15,7 +15,7 @@ public class CTZHCNLang extends CTLang  {
         // Modifier
         add(CTMaterials.ANDESITE_ALLOY, "安山合金", "安如顽石", "每级获得5%的耐久加成，攻击伤害加成和投掷物伤害加成。");
         add(CTMaterials.ZINC, "锌", "低伤害率", "只有80%概率消耗耐久。");
-        add(CTMaterials.BRASS, "黄铜", "朋克制造", "每级获得5%的耐久加成和25%的修复加成。");
+        add(CTMaterials.BRASS, "黄铜", "朋克制造", "每级获得10%的耐久加成和25%的修复加成。");
         add(CTMaterials.CHOCOLATE, "巧克力", "甜甜可口", "可当作巧克力棒食用，每级消耗15点耐久");
         add(CTMaterials.CARDBOARD, "纸板", "无伤但超轻!", "作为主要部件时无伤害，但有高攻击速度和击退加成。", "作为盔甲材料时非常脆弱。");
         add(CTMaterials.ROSE_QUARTZ, "玫瑰石英", "独特的坚硬晶体", "每级获得10%的攻击伤害加成（远程翻倍），这让它脱颖而出。");

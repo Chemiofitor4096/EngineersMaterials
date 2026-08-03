@@ -4,12 +4,37 @@ import com.chemiofitor.engineersmaterials.index.CTMaterials;
 import com.chemiofitor.engineersmaterials.index.CTModifiers;
 import net.minecraft.data.PackOutput;
 import slimeknights.tconstruct.library.data.material.AbstractMaterialTraitDataProvider;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
+import slimeknights.tconstruct.library.materials.stats.MaterialStatsId;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.tools.TinkerModifiers;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
 import static slimeknights.tconstruct.library.materials.MaterialRegistry.ARMOR;
 import static slimeknights.tconstruct.library.materials.MaterialRegistry.MELEE_HARVEST;
 
 public class MaterialTraitDataProvider extends AbstractMaterialTraitDataProvider {
+
+    private static final List<Consumer<MaterialTraitDataProvider>> EXTERNAL = new ArrayList<>();
+
+    /** Register a callback to add traits for externally registered materials. */
+    public static void register(Consumer<MaterialTraitDataProvider> callback) {
+        EXTERNAL.add(callback);
+    }
+
+    /** Public wrapper around {@link #addDefaultTraits} for external callbacks. */
+    public void addDefault(MaterialId id, ModifierId... traits) {
+        addDefaultTraits(id, traits);
+    }
+
+    /** Public wrapper around {@link #addTraits} for external callbacks. */
+    public void addForSlot(MaterialId id, MaterialStatsId slot, ModifierId... traits) {
+        addTraits(id, slot, traits);
+    }
+
     public MaterialTraitDataProvider(PackOutput packOutput) {
         super(packOutput, MaterialDataProvider.INSTANCE);
     }
@@ -26,6 +51,10 @@ public class MaterialTraitDataProvider extends AbstractMaterialTraitDataProvider
         addTraits(CTMaterials.CARDBOARD.id, ARMOR, CTModifiers.WEAK.id);
 
         addDefaultTraits(CTMaterials.ROSE_QUARTZ.id, CTModifiers.ROSE_BLADE.id);
+
+        for (Consumer<MaterialTraitDataProvider> callback : EXTERNAL) {
+            callback.accept(this);
+        }
     }
 
     @Override

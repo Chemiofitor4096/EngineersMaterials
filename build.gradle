@@ -11,6 +11,7 @@ buildscript {
 plugins {
     id 'eclipse'
     id 'idea'
+    id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
 }
 
@@ -154,6 +155,49 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
+task sourcesJar(type: Jar, dependsOn: classes) {
+    archiveClassifier.set('sources')
+    from sourceSets.main.allJava
+    from sourceSets.main.resources
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifact jar
+            artifact sourcesJar
+
+            groupId = mod_group_id
+            artifactId = mod_id
+            version = mod_version
+
+            pom {
+                url = "https://github.com/Chemiofitor4096/engineersmaterials"
+                licenses {
+                    license {
+                        name = "MIT License"
+                        url = "https://opensource.org/licenses/MIT"
+                    }
+                }
+            }
+        }
+    }
+
+    repositories {
+        mavenLocal()
+        maven {
+            name = "KessokuMaven"
+            url = "https://maven.kessokuteatime.work/releases"
+            credentials {
+                username = System.getenv("K_MAVEN_USERNAME")
+                password = System.getenv("K_MAVEN_TOKEN")
+            }
+        }
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+build.dependsOn sourcesJar
