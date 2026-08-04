@@ -4,7 +4,7 @@
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-orange)
 ![Forge](https://img.shields.io/badge/Forge-47.1.33-yellow)
-![Version](https://img.shields.io/badge/Version-1.0-blue)
+![Version](https://img.shields.io/badge/Version-1.0.2-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 一个将 **Create（机械动力）** 的材料与工程师装备带入 **Tinkers' Construct（匠魂）** 的附属模组。
@@ -30,7 +30,7 @@
 | 材料 | 材料 ID | 等级 | 部件打造 | 关联修饰符 | 特色 |
 |---|---|---|---|---|---|
 | 安山合金 Andesite Alloy | `andesite_alloy` | 2 | ✅ | 坚韧 Tenacious | 全属性小幅加成，耐久 220 / 攻击 5.5 |
-| 锌 Zinc | `zinc` | 2 | ❌（来自 Create） | 不锈 Rustless | 只有 80% 概率消耗耐久 |
+| 锌 Zinc | `zinc` | 2 | ❌（来自 Create） | 不锈 Rustless | 挖掘掉落物中将安山岩转为安山合金 |
 | 纸板 Cardboard | `cardboard` | 2 | ✅ | 疲软 Weak | 无伤害但极快，自带潜行能力 |
 | 巧克力 Chocolate | `chocolate` | 2 | ✅ | 滋补 Nourishing | 可直接食用，甜甜可口 |
 | 玫瑰石英 Rose Quartz | `rose_quartz` | 3 | ✅ | 玫刃 Rose Blade | 钻石级挖掘，远程伤害翻倍 |
@@ -80,6 +80,26 @@
 | 混合 Mixing | 面团 + 青色染料 + 水 | 天空史莱姆球 |
 | 混合 Mixing | 面团 + 橙色染料 + 熔融烈焰血 | 灵液史莱姆球 |
 | 混合 Mixing | 面团 + 紫色染料 + 熔融末影 | 末影史莱姆球 |
+
+### 匠魂熔化配方
+
+所有粉碎矿石均可作为匠魂 `ore_melting` 配方熔化——产出随熔化机器缩放（熔化炉 / 熔炼炉约 1.33 锭/矿石；铸造厂 1 锭/矿石）。
+
+| 输入 | 输出 | 副产物 |
+|---|---|---|
+| 粉碎钴矿石 Crushed Cobalt Ore | 熔融钴 | 熔融钻石 |
+| 粉碎银矿 Crushed Raw Silver | 熔融银 | — |
+| 粉碎锡矿 Crushed Raw Tin | 熔融锡 | — |
+| 粉碎铀矿 Crushed Raw Uranium | 熔融铀 | — |
+| 粉碎锌矿 Crushed Raw Zinc | 熔融锌 | 熔融铜 |
+| 粉碎镍矿 Crushed Raw Nickel | 熔融镍 | — |
+| 粉碎铂矿 Crushed Raw Platinum | 熔融铂 | — |
+| 粉碎铝土矿 Crushed Raw Bauxite | 熔融铝 | — |
+| 粉碎铜矿 Crushed Raw Copper | 熔融铜 | 熔融金 |
+| 粉碎金矿 Crushed Raw Gold | 熔融金 | 熔融钴 |
+| 粉碎铁矿 Crushed Raw Iron | 熔融铁 | 熔融钢 |
+| 粉碎铅矿 Crushed Raw Lead | 熔融铅 | — |
+| 粉碎锇矿 Crushed Raw Osmium | 熔融锇 | — |
 
 ---
 

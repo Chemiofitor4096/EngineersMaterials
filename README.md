@@ -4,7 +4,7 @@
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-orange)
 ![Forge](https://img.shields.io/badge/Forge-47.1.33-yellow)
-![Version](https://img.shields.io/badge/Version-1.0-blue)
+![Version](https://img.shields.io/badge/Version-1.0.2-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 A Tinkers' Construct addon that brings the materials and engineer equipment of **Create** into TiC.
@@ -30,7 +30,7 @@ The mod introduces **6 materials** from the world of Create into TiC:
 | Material | Material ID | Tier | Part Builder | Trait | Highlights |
 |---|---|---|---|---|---|
 | Andesite Alloy | `andesite_alloy` | 2 | ✅ | Tenacious | Well-rounded boosts; 220 durability / 5.5 attack |
-| Zinc | `zinc` | 2 | ❌ (from Create) | Rustless | Only 80% chance to consume durability |
+| Zinc | `zinc` | 2 | ❌ (from Create) | Rustless | Converts Andesite into Andesite Alloy in mined drops |
 | Cardboard | `cardboard` | 2 | ✅ | Weak | No damage but lightning fast; grants stealth |
 | Chocolate | `chocolate` | 2 | ✅ | Nourishing | Directly edible — sweet & delicious |
 | Rose Quartz | `rose_quartz` | 3 | ✅ | Rose Blade | Diamond-level mining; doubled ranged damage |
@@ -80,6 +80,26 @@ The mod introduces **6 materials** from the world of Create into TiC:
 | Mixing | Dough + Cyan Dye + Water | Sky Slime Ball |
 | Mixing | Dough + Orange Dye + Blazing Blood | Ichor Slime Ball |
 | Mixing | Dough + Purple Dye + Molten Ender | Ender Slime Ball |
+
+### TiC Melting Recipes
+
+All crushed ores melt as TiC `ore_melting` recipes — output scales with the melting machine (melter / smeltery: ~1.33 ingots per ore; foundry: 1 ingot per ore).
+
+| Input | Output | Byproduct |
+|---|---|---|
+| Crushed Cobalt Ore | Molten Cobalt | Molten Diamond |
+| Crushed Raw Silver | Molten Silver | — |
+| Crushed Raw Tin | Molten Tin | — |
+| Crushed Raw Uranium | Molten Uranium | — |
+| Crushed Raw Zinc | Molten Zinc | Molten Copper |
+| Crushed Raw Nickel | Molten Nickel | — |
+| Crushed Raw Platinum | Molten Platinum | — |
+| Crushed Raw Bauxite | Molten Aluminum | — |
+| Crushed Raw Copper | Molten Copper | Molten Gold |
+| Crushed Raw Gold | Molten Gold | Molten Cobalt |
+| Crushed Raw Iron | Molten Iron | Molten Steel |
+| Crushed Raw Lead | Molten Lead | — |
+| Crushed Raw Osmium | Molten Osmium | — |
 
 ---
 
