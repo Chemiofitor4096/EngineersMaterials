@@ -1,12 +1,13 @@
 {
-  "type": "tconstruct:melting",
+  "type": "tconstruct:ore_melting",
   "ingredient": {
     "item": "create:crushed_raw_platinum"
   },
+  "rate": "metal",
   "result": {
     "amount": 90,
     "tag": "forge:molten_platinum"
   },
   "temperature": 970,
-  "time": 42524
+  "time": 65
 }

@@ -36,8 +36,8 @@ public class CTENUSLang extends CTLang {
     public static void add(RegistrateLangProvider provider) {
         CTENUSLang.provider = provider;
 
-        material(CTMaterials.ANDESITE_ALLOY, "Andesite Alloy", "Sturdy Rocks", "It is highly durable, increasing durability, attack damage and projectile damage by 5% per level.It is highly durable, increasing durability, attack damage and projectile damage by 5% per level.");
-        material(CTMaterials.ZINC, "Zinc", "Low Damage Rate", "Only 80% probability consumes durability.");
+        material(CTMaterials.ANDESITE_ALLOY, "Andesite Alloy", "Sturdy Rocks", "It is highly durable, increasing durability, attack damage and projectile damage by 5% per level.");
+        material(CTMaterials.ZINC, "Zinc", "Low Damage Rate", "Converts Andesite to Andesite Alloy when breaking blocks.");
         material(CTMaterials.BRASS, "Brass", "Punk Manufacturing", "It has 10% increasing durability and 25% multiplying tool repair per level.");
         material(CTMaterials.CHOCOLATE, "Chocolate", "Sweet & Edible", "Can be consumed as a Bar of Chocolate, consuming 15 point of durability per level.");
         material(CTMaterials.CARDBOARD, "Cardboard", "Harmless but Light!", "It takes No Damage with head part, but it has unmatched attack speed and knockback power.", "It is very fragile but writable.");
@@ -52,10 +52,10 @@ public class CTENUSLang extends CTLang {
         modifier(CTModifiers.ROSE_BLADE, "Rose Blade", "Sharp!", "Tool is so much sharper, dealing more damage!");
 
         modifier(CTModifiers.GOGGLES, "Engineer's Goggles", "Good partner of engineers!", "Augments your HUD with miscellaneous information about placed components.");
-        modifier(CTModifiers.EXTENDO, "Engineer's Extendo", "To Full Extent!", "Increases reach distance of items used in the Main-Hand.");
+        modifier(CTModifiers.EXTENDO, "Engineer's Extendo", "To Full Extent!", "Increases the reach by 3 squares, but reduces the attack speed by 50%.");
         modifier(CTModifiers.WRENCH, "Engineer's Wrench", "Click clack", "Multi-purpose tool for working with your kinetic contraptions.");
 
         modifier(CTModifiers.DIVING_WEIGHTS, "Diving Weights", "Dive with ease!", "Wielder descends more quickly in liquids. Grants the ability to walk and jump underwater. Wielder also is no longer affected by Mechanical Belts.");
-        modifier(CTModifiers.AUTOCRUSH, "Autocrush", "Power of the Crushing in your tool!", "Tool automatically crushes all drops, but reduces mining and use speed by 25%");
+        modifier(CTModifiers.AUTOCRUSH, "Autocrush", "Power of the Crushing in your tool!", "Tool automatically crushes all drops, but reduces mining and use speed by 25%.");
     }
 }

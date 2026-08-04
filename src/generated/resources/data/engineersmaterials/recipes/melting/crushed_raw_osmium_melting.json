@@ -1,12 +1,13 @@
 {
-  "type": "tconstruct:melting",
+  "type": "tconstruct:ore_melting",
   "ingredient": {
     "item": "create:crushed_raw_osmium"
   },
+  "rate": "metal",
   "result": {
     "amount": 90,
     "tag": "forge:molten_osmium"
   },
   "temperature": 975,
-  "time": 45901
+  "time": 66
 }

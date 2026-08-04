@@ -1,12 +1,13 @@
 {
-  "type": "tconstruct:melting",
+  "type": "tconstruct:ore_melting",
   "ingredient": {
     "item": "create:crushed_raw_nickel"
   },
+  "rate": "metal",
   "result": {
     "amount": 90,
     "tag": "forge:molten_nickel"
   },
   "temperature": 950,
-  "time": 35650
+  "time": 65
 }

@@ -1,12 +1,13 @@
 {
-  "type": "tconstruct:melting",
+  "type": "tconstruct:ore_melting",
   "ingredient": {
     "item": "create:crushed_raw_silver"
   },
+  "rate": "metal",
   "result": {
     "amount": 90,
     "tag": "forge:molten_silver"
   },
   "temperature": 790,
-  "time": 29913
+  "time": 60
 }

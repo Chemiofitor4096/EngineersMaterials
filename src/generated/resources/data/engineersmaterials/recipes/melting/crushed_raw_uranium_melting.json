@@ -1,12 +1,13 @@
 {
-  "type": "tconstruct:melting",
+  "type": "tconstruct:ore_melting",
   "ingredient": {
     "item": "create:crushed_raw_uranium"
   },
+  "rate": "metal",
   "result": {
     "amount": 90,
     "tag": "forge:molten_uranium"
   },
   "temperature": 830,
-  "time": 36661
+  "time": 61
 }

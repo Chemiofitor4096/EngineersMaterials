@@ -22,7 +22,9 @@ import slimeknights.mantle.recipe.cooking.CookingRecipeBuilder;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.fluids.TinkerFluids;
 import slimeknights.tconstruct.library.data.recipe.IMaterialRecipeHelper;
+import slimeknights.tconstruct.library.recipe.FluidValues;
 import slimeknights.tconstruct.library.recipe.casting.ItemCastingRecipeBuilder;
+import slimeknights.tconstruct.library.recipe.melting.IMeltingContainer.OreRateType;
 import slimeknights.tconstruct.library.recipe.melting.MeltingRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.ModifierRecipeBuilder;
 import slimeknights.tconstruct.library.tools.SlotType;
@@ -87,57 +89,62 @@ public class CTRecipeProvider extends RecipeProvider implements IConditionBuilde
     private void addMeltingRecipes(Consumer<FinishedRecipe> consumer) {
         String prefix = "melting/";
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_SILVER), TinkerFluids.moltenSilver, 90, 500
-        ).save(consumer, location(prefix + "crushed_raw_silver_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(CTItems.CRUSHED_COBALT), TinkerFluids.moltenCobalt, FluidValues.INGOT)
+            .setOre(OreRateType.METAL, OreRateType.GEM)
+            .addByproduct(new FluidStack(TinkerFluids.moltenDiamond.get(), FluidValues.GEM_SHARD))
+            .save(consumer, location(prefix + "crushed_raw_cobalt_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_TIN), TinkerFluids.moltenTin, 90, 450
-        ).save(consumer, location(prefix + "crushed_raw_tin_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_SILVER), TinkerFluids.moltenSilver, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_silver_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_URANIUM), TinkerFluids.moltenUranium, 90, 600
-        ).save(consumer, location(prefix + "crushed_raw_uranium_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_TIN), TinkerFluids.moltenTin, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_tin_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_ZINC), TinkerFluids.moltenZinc, 90, 420
-        ).addByproduct(new FluidStack(TinkerFluids.moltenCopper.get(), 30))
-        .save(consumer, location(prefix + "crushed_raw_zinc_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_URANIUM), TinkerFluids.moltenUranium, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_uranium_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_NICKEL), TinkerFluids.moltenNickel, 90, 550
-        ).save(consumer, location(prefix + "crushed_raw_nickel_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_ZINC), TinkerFluids.moltenZinc, FluidValues.INGOT)
+            .setOre(OreRateType.METAL, OreRateType.METAL)
+            .addByproduct(new FluidStack(TinkerFluids.moltenCopper.get(), 30))
+            .save(consumer, location(prefix + "crushed_raw_zinc_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_PLATINUM), TinkerFluids.moltenPlatinum, 90, 650
-        ).save(consumer, location(prefix + "crushed_raw_platinum_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_NICKEL), TinkerFluids.moltenNickel, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_nickel_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_BAUXITE), TinkerFluids.moltenAluminum, 90, 400
-        ).save(consumer, location(prefix + "crushed_raw_aluminum_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_PLATINUM), TinkerFluids.moltenPlatinum, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_platinum_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_COPPER), TinkerFluids.moltenCopper, 90, 500
-        ).addByproduct(new FluidStack(TinkerFluids.moltenGold.get(), 30))
-        .save(consumer, location(prefix + "crushed_raw_copper_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_BAUXITE), TinkerFluids.moltenAluminum, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_aluminum_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_GOLD), TinkerFluids.moltenGold, 90, 550
-        ).addByproduct(new FluidStack(TinkerFluids.moltenCobalt.get(), 30))
-        .save(consumer, location(prefix + "crushed_raw_gold_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_COPPER), TinkerFluids.moltenCopper, FluidValues.INGOT)
+            .setOre(OreRateType.METAL, OreRateType.METAL)
+            .addByproduct(new FluidStack(TinkerFluids.moltenGold.get(), 30))
+            .save(consumer, location(prefix + "crushed_raw_copper_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_IRON), TinkerFluids.moltenIron, 90, 800
-        ).addByproduct(new FluidStack(TinkerFluids.moltenSteel.get(), 30))
-        .save(consumer, location(prefix + "crushed_raw_iron_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_GOLD), TinkerFluids.moltenGold, FluidValues.INGOT)
+            .setOre(OreRateType.METAL, OreRateType.METAL)
+            .addByproduct(new FluidStack(TinkerFluids.moltenCobalt.get(), 30))
+            .save(consumer, location(prefix + "crushed_raw_gold_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_LEAD), TinkerFluids.moltenLead, 90, 350
-        ).save(consumer, location(prefix + "crushed_raw_lead_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_IRON), TinkerFluids.moltenIron, FluidValues.INGOT)
+            .setOre(OreRateType.METAL, OreRateType.METAL)
+            .addByproduct(new FluidStack(TinkerFluids.moltenSteel.get(), 30))
+            .save(consumer, location(prefix + "crushed_raw_iron_melting"));
 
-        MeltingRecipeBuilder.melting(
-            Ingredient.of(AllItems.CRUSHED_OSMIUM), TinkerFluids.moltenOsmium, 90, 700
-        ).save(consumer, location(prefix + "crushed_raw_osmium_melting"));
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_LEAD), TinkerFluids.moltenLead, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_lead_melting"));
+
+        MeltingRecipeBuilder.melting(Ingredient.of(AllItems.CRUSHED_OSMIUM), TinkerFluids.moltenOsmium, FluidValues.INGOT)
+            .setOre(OreRateType.METAL)
+            .save(consumer, location(prefix + "crushed_raw_osmium_melting"));
     }
 
     private void addMaterials(Consumer<FinishedRecipe> consumer) {

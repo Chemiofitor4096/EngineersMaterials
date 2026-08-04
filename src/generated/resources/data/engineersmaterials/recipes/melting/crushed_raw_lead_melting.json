@@ -1,12 +1,13 @@
 {
-  "type": "tconstruct:melting",
+  "type": "tconstruct:ore_melting",
   "ingredient": {
     "item": "create:crushed_raw_lead"
   },
+  "rate": "metal",
   "result": {
     "amount": 90,
     "tag": "forge:molten_lead"
   },
   "temperature": 330,
-  "time": 15194
+  "time": 43
 }
