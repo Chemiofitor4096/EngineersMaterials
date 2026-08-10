@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.3] - 2026-08-07
+
+### Fixed
+- Fixed the **Tenacious** modifier icon path typo (`andistie_alloy` → `andesite_alloy`) in `modifier_icons.json`, which caused a missing texture in the Tinkers' Construct book.
+- Added mandatory `tconstruct` (`[3.11,)`) and `mantle` (`[1.11,)`) dependency declarations to `mods.toml`. Previously they were undeclared despite direct code usage, causing a class-loading crash instead of a friendly error when Tinkers' Construct was absent.
+
 ## [1.0.2] - 2026-08-04
 
 ### Added

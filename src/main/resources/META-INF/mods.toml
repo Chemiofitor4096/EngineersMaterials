@@ -28,3 +28,15 @@ mandatory = true
 versionRange = "${create_version_range}"
 ordering = "NONE"
 side = "BOTH"
+[[dependencies."${mod_id}"]]
+modId = "tconstruct"
+mandatory = true
+versionRange = "${tinker_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+[[dependencies."${mod_id}"]]
+modId = "mantle"
+mandatory = true
+versionRange = "${mantle_version_range}"
+ordering = "AFTER"
+side = "BOTH"

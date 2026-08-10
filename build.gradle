@@ -1,158 +1,179 @@
-buildscript {
-    repositories {
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
-    }
-}
-
 plugins {
-    id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+    id "net.neoforged.moddev.legacyforge" version "2.0.74"
 }
-
-apply plugin: 'org.spongepowered.mixin'
-
-group = mod_group_id
-version = mod_version
 
 base {
-    archivesName = mod_id
+    archivesName = "${mod_id}-forge-${minecraft_version}"
+    group = 'com.chemiofitor.engineersmaterials'
+    version = "${mod_version}"
 }
 
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(17)
+idea {
+    module {
+        downloadJavadoc = true
+        downloadSources = true
+    }
 }
 
-minecraft {
+legacyForge {
+    version = "$minecraft_version-$forge_version"
 
-    mappings channel: mapping_channel, version: mapping_version
+    parchment {
+        minecraftVersion = minecraft_version
+        mappingsVersion = parchment_version
+    }
 
-    copyIdeResources = true
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
 
     runs {
         configureEach {
-            workingDirectory project.file('run')
+            systemProperty 'forge.logging.markers', ''
+            systemProperty 'forge.logging.console.level', 'info'
+            jvmArguments = ["-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition"]
 
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
+            systemProperty 'mixin.debug.export', 'true'
+            systemProperty 'mixin.debug.verbose', 'true'
 
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
+            programArgument '-mixin.config=engineersmaterials.mixins.json'
         }
 
         client {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            client()
+            gameDirectory = project.file('run')
         }
 
         server {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
-        }
-
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            server()
+            gameDirectory = project.file('run/server')
         }
 
         data {
-            workingDirectory project.file('run-data')
+            data()
+            gameDirectory = project.file('run')
+            systemProperty 'forge.logging.markers', 'REGISTRIES,REGISTRYDUMP'
+            systemProperty 'forge.logging.console.level', 'debug'
 
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+            programArguments.addAll(
+                    "--mod", mod_id,
+                    "--all",
+                    "--output", file("src/generated/resources/").getAbsolutePath(),
+                    "--existing", file("src/main/resources").getAbsolutePath()
+            )
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            gameDirectory = project.file('run/gametest')
         }
     }
 }
 
-mixin {
-    add sourceSets.main, "${mod_id}.refmap.json"
-
-    config "${mod_id}.mixins.json"
-}
-
-sourceSets.main.resources { srcDir 'src/generated/resources' }
-
 repositories {
-    maven { url = "https://maven.createmod.net" } // Ponder, Flywheel
+    maven { url = "https://maven.createmod.net" } // Ponder, Flywheel, Create
     maven { url = "https://maven.tterrag.com" } // Registrate
     maven { url = "https://maven.blamejared.com" } // JEI
     maven { url = "https://maven.theillusivec4.top/" } // Curios API
-    maven { url 'https://dvs1.progwml6.com/files/maven' } // TiC, Mantle
+    maven { url = 'https://dvs1.progwml6.com/files/maven' } // TiC, Mantle
     maven { url = "https://www.cursemaven.com" }
     maven { url = "https://api.modrinth.com/maven" }
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Mixin
+    implementation "io.github.llamalad7:mixinextras-forge:0.4.1"
+    annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
 
     // Create
-    implementation(fg.deobf("com.simibubi.create:create-${create_minecraft_version}:${create_version}-${create_version_number}:slim")) {
+    modImplementation("com.simibubi.create:create-${create_minecraft_version}:${create_version}-${create_version_number}:slim") {
         transitive = false
     }
-    // Ponder
-    implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
 
-    // Flywheel
-    compileOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${flywheel_minecraft_version}:${flywheel_version}"))
-    runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${flywheel_minecraft_version}:${flywheel_version}"))
+    // Create Dependencies
+    modImplementation "com.tterrag.registrate:Registrate:${registrate_version}"
+    modImplementation "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"
+    modCompileOnly "dev.engine-room.flywheel:flywheel-forge-api-${flywheel_minecraft_version}:${flywheel_version}"
+    modRuntimeOnly "dev.engine-room.flywheel:flywheel-forge-${flywheel_minecraft_version}:${flywheel_version}"
 
-    // Registrate
-    implementation(fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}"))
-
-    implementation(fg.deobf("slimeknights.mantle:Mantle:${minecraft_version}-${mantle_version}"))
-    implementation(fg.deobf("slimeknights.tconstruct:TConstruct:${minecraft_version}-${tinker_version}"))
-
-
-    // MixinExtras
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
-    implementation("io.github.llamalad7:mixinextras-forge:0.4.1")
+    // Tinkers' Construct & Mantle
+    modImplementation "slimeknights.mantle:Mantle:${minecraft_version}-${mantle_version}"
+    modImplementation "slimeknights.tconstruct:TConstruct:${minecraft_version}-${tinker_version}"
 
     // JEI
-    compileOnly(fg.deobf("mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}"))
-    compileOnly(fg.deobf("mezz.jei:jei-${jei_minecraft_version}-forge-api:${jei_version}"))
-    implementation(fg.deobf("mezz.jei:jei-${jei_minecraft_version}-forge:${jei_version}"))
+    modImplementation "mezz.jei:jei-${jei_minecraft_version}-forge:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${jei_minecraft_version}-forge-api:${jei_version}"
 
     // Curios
-    compileOnly(fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}+${curios_minecraft_version}:api"))
-    runtimeOnly(fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}+${curios_minecraft_version}"))
+    modCompileOnly "top.theillusivec4.curios:curios-forge:${curios_version}+${curios_minecraft_version}:api"
+    modRuntimeOnly "top.theillusivec4.curios:curios-forge:${curios_version}+${curios_minecraft_version}"
 
+    // Development
+    compileOnly 'org.projectlombok:lombok:1.18.28'
+    annotationProcessor 'org.projectlombok:lombok:1.18.28'
 
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Jetbrains Annotations
+    compileOnly 'org.jetbrains:annotations:26.0.2'
+    annotationProcessor 'org.jetbrains:annotations:26.0.2'
 }
 
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
-                             forge_version       : forge_version, forge_version_range: forge_version_range,
-                             loader_version_range: loader_version_range,
-                             mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-                             mod_authors         : mod_authors, mod_description: mod_description,
-                             create_version       : create_version, create_version_range: create_version_range,
-]
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude ".cache"
+}
+
+processResources {
+    var replaceProperties = [
+            minecraft_version       : minecraft_version,
+            minecraft_version_range : minecraft_version_range,
+            forge_version           : forge_version,
+            forge_version_range     : forge_version_range,
+            loader_version_range    : loader_version_range,
+            mod_id                  : mod_id,
+            mod_name                : mod_name,
+            mod_version             : mod_version,
+            mod_license             : mod_license,
+            mod_authors             : mod_authors,
+            mod_description         : mod_description,
+            create_version          : create_version,
+            create_version_range    : create_version_range,
+            tinker_version_range    : tinker_version_range,
+            mantle_version_range    : mantle_version_range,
+    ]
 
     inputs.properties replaceProperties
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
+        expand replaceProperties
     }
 }
 
-tasks.named('jar', Jar).configure {
-    manifest {
-        attributes(["Specification-Title"     : mod_id,
-                    "Specification-Vendor"    : mod_authors,
-                    "Specification-Version"   : "1",
-                    "Implementation-Title"    : project.name,
-                    "Implementation-Version"  : project.jar.archiveVersion,
-                    "Implementation-Vendor"   : mod_authors,
-                    "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")])
-    }
+mixin {
+    add sourceSets.main, 'engineersmaterials.refmap.json'
+    config 'engineersmaterials.mixins.json'
+}
 
-    finalizedBy 'reobfJar'
+jar {
+    from('LICENSE') {
+        rename { "${it}_${archivesBaseName}" }
+    }
+    manifest {
+        attributes([
+                "Specification-Title"     : mod_id,
+                "Specification-Vendor"    : mod_authors,
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : mod_authors,
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : 'engineersmaterials.mixins.json'
+        ])
+    }
 }
 
 task sourcesJar(type: Jar, dependsOn: classes) {
@@ -164,14 +185,15 @@ task sourcesJar(type: Jar, dependsOn: classes) {
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifact jar
+            // 必须是 reobf (SRG) 产物
+            artifact tasks.named('reobfJar')
             artifact sourcesJar
 
-            groupId = mod_group_id
-            artifactId = mod_id
-            version = mod_version
-
             pom {
+                groupId = mod_group_id
+                artifactId = mod_id
+                version = mod_version
+
                 url = "https://github.com/Chemiofitor4096/engineersmaterials"
                 licenses {
                     license {
@@ -179,6 +201,7 @@ publishing {
                         url = "https://opensource.org/licenses/MIT"
                     }
                 }
+                description = "Engineer's Materials - New Tinkers' Construct materials for Create"
             }
         }
     }

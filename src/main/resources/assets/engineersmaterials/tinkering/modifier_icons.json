@@ -1,5 +1,5 @@
 {
-  "engineersmaterials:tenacious": ["create:item/andistie_alloy", "tconstruct:gui/modifiers/book"],
+  "engineersmaterials:tenacious": ["create:item/andesite_alloy", "tconstruct:gui/modifiers/book"],
   "engineersmaterials:rustless": ["create:item/zinc_ingot", "tconstruct:gui/modifiers/book"],
   "engineersmaterials:weak": ["create:item/cardboard", "tconstruct:gui/modifiers/book"],
   "engineersmaterials:nourishing": ["create:item/bar_of_chocolate", "tconstruct:gui/modifiers/book"],
