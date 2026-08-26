@@ -14,7 +14,7 @@ public class CTCrushingGen extends CrushingRecipeGen {
     public CTCrushingGen(PackOutput generator) {
         super(generator, EngineersMaterials.MODID);
 
-        netherOre(() -> TinkerWorld.cobaltOre, () -> TinkerMaterials.cobalt.getIngot(), 2.25f, 450);
+        netherOre(() -> TinkerWorld.cobaltOre, CTItems.CRUSHED_COBALT::get, 2.25f, 450);
         rawOre("cobalt", () -> CTTagKeys.Items.RAW_COBALT, CTItems.CRUSHED_COBALT::get, 1);
         rawOreBlock("cobalt", () -> CTTagKeys.Items.RAW_COBALT_BLOCK, CTItems.CRUSHED_COBALT::get, 1);
     }

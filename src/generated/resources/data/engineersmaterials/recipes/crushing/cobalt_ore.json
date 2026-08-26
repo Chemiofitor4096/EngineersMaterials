@@ -9,11 +9,11 @@
   "results": [
     {
       "count": 2,
-      "item": "tconstruct:cobalt_ingot"
+      "item": "engineersmaterials:crushed_cobalt_ore"
     },
     {
       "chance": 0.25,
-      "item": "tconstruct:cobalt_ingot"
+      "item": "engineersmaterials:crushed_cobalt_ore"
     },
     {
       "chance": 0.75,
